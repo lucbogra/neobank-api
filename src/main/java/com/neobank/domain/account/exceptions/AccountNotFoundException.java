@@ -1,4 +1,4 @@
-package com.neobank.domain.account;
+package com.neobank.domain.account.exceptions;
 
 import java.util.UUID;
 

@@ -1,7 +1,7 @@
 package com.neobank.infrastructure.persistence.repository.impl;
 
 import com.neobank.domain.account.Account;
-import com.neobank.domain.account.AccountNotFoundException;
+import com.neobank.domain.account.exceptions.AccountNotFoundException;
 import com.neobank.domain.account.AccountRepository;
 import com.neobank.infrastructure.persistence.mapper.AccountMapper;
 import com.neobank.infrastructure.persistence.repository.jpa.JpaAccountRepository;

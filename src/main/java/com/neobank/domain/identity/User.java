@@ -8,46 +8,39 @@ public class User {
     private String fullName;
     private String email;
     private String phone;
+    private String password;
     private UserStatus status;
     private final LocalDateTime createdAt;
 
     // Constructeur privé — on passe par la factory method : création métier
-    User(final UUID id, final String fullName, final String email, final String phone, LocalDateTime createdAt) {
-        this.id =id;
-        this.fullName = fullName;
-        this.email = email;
-        this.phone = phone;
-        this.status = UserStatus.PENDING;
-        this.createdAt = createdAt;
-    }
-
-    // Constructeur privé : reconstruction
-    User(UUID id, String fullName, String email, String phone,
-         UserStatus status, LocalDateTime createdAt) {
-        this.id        = id;
-        this.fullName  = fullName;
-        this.email     = email;
-        this.phone     = phone;
-        this.status    = status;  // ← on prend ce qu'on nous donne
-        this.createdAt = createdAt;
+    User(final UUID id, final String fullName, final String email, final String phone, String password, UserStatus status, LocalDateTime createdAt) {
+        this.id         =id;
+        this.fullName   = fullName;
+        this.email      = email;
+        this.phone      = phone;
+        this.password   = password;
+        this.status     = status;
+        this.createdAt  = createdAt;
     }
 
     // Factory method — point d'entrée unique pour créer un User
-    public static User create(String fullName, String email, String phone) {
+    public static User create(String fullName, String email, String phone, String password) {
         return new User(
                 UUID.randomUUID(),
                 fullName,
                 email,
                 phone,
+                password,
+                UserStatus.PENDING,  // ← règle métier
                 LocalDateTime.now()
         );
     }
 
     // Factory : reconstruction depuis persistence
     public static User reconstitute(UUID id, String fullName, String email,
-                                    String phone, UserStatus status,
-                                    LocalDateTime createdAt) {
-        return new User(id, fullName, email, phone, status, createdAt);
+                                    String phone, String password,
+                                    UserStatus status, LocalDateTime createdAt) {
+        return new User(id, fullName, email, phone, password, status, createdAt);
     }
 
     public void activate() {
@@ -84,6 +77,8 @@ public class User {
     public String getPhone() {
         return phone;
     }
+
+    public String getPassword() { return password; }
 
     public UserStatus getStatus() {
         return status;

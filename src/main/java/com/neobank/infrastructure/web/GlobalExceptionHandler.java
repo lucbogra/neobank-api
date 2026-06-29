@@ -1,7 +1,8 @@
 package com.neobank.infrastructure.web;
 
-import com.neobank.domain.account.InsufficientBalanceException;
-import com.neobank.domain.account.InvalidAmountException;
+import com.neobank.application.identity.commands.login.InvalidCredentialException;
+import com.neobank.domain.account.exceptions.InsufficientBalanceException;
+import com.neobank.domain.account.exceptions.InvalidAmountException;
 import com.neobank.shared.exception.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -63,6 +64,17 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.BAD_REQUEST)
                 .body(new ErrorResponse(
                         "INVALID_ARGUMENT",
+                        ex.getMessage(),
+                        LocalDateTime.now()
+                ));
+    }
+
+    @ExceptionHandler(InvalidCredentialException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidCredential(InvalidCredentialException ex) {
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(new ErrorResponse(
+                        "INVALID_CREDENTIAL",
                         ex.getMessage(),
                         LocalDateTime.now()
                 ));

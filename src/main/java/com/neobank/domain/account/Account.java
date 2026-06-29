@@ -1,5 +1,8 @@
 package com.neobank.domain.account;
 
+import com.neobank.domain.account.exceptions.InsufficientBalanceException;
+import com.neobank.domain.account.exceptions.InvalidAmountException;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;

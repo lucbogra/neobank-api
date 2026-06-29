@@ -1,9 +1,10 @@
-package com.neobank.infrastructure.web;
+package com.neobank.infrastructure.web.transaction;
 
 import com.neobank.application.transaction.commands.transferMoney.TransferMoneyCommand;
 import com.neobank.application.transaction.commands.transferMoney.TransferMoneyHandler;
-import com.neobank.application.transaction.queries.dto.TransactionResponse;
+import com.neobank.infrastructure.web.transaction.dto.TransactionResponse;
 import com.neobank.domain.transaction.Transaction;
+import com.neobank.infrastructure.web.transaction.dto.TransferMoneyRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,8 +23,15 @@ public class TransactionController {
     }
 
     @PostMapping("/transfer")
-    public ResponseEntity<TransactionResponse> transfer(@RequestBody TransferMoneyCommand command) {
-        Transaction transaction = transferMoneyHandler.handle(command);
+    public ResponseEntity<TransactionResponse> transfer(@RequestBody TransferMoneyRequest request) {
+        Transaction transaction = transferMoneyHandler.handle(
+                new TransferMoneyCommand(
+                        request.fromAccountId(),
+                        request.toAccountId(),
+                        request.amount()
+                )
+        );
+
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(toResponse(transaction));

@@ -1,4 +1,4 @@
-package com.neobank.application.account.queries.dto;
+package com.neobank.infrastructure.web.account.dto;
 
 import java.math.BigDecimal;
 import java.util.UUID;

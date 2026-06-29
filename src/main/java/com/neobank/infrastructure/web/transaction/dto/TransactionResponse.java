@@ -1,4 +1,4 @@
-package com.neobank.application.transaction.queries.dto;
+package com.neobank.infrastructure.web.transaction.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -12,5 +12,4 @@ public record TransactionResponse(
         String type,
         String status,
         LocalDateTime createdAt
-) {
-}
+) { }

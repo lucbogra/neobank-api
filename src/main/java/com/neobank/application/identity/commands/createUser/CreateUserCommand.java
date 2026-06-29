@@ -3,7 +3,8 @@ package com.neobank.application.identity.commands.createUser;
 public record CreateUserCommand (
         String fullName,
         String email,
-        String phone
+        String phone,
+        String password
 ) {
     public CreateUserCommand {
         if(fullName == null || fullName.isBlank()) {
@@ -14,6 +15,12 @@ public record CreateUserCommand (
         }
         if(phone == null || phone.isBlank()) {
             throw new IllegalArgumentException("Le téléphone est obligatoire");
+        }
+        if(password == null || password.isBlank()) {
+            throw new IllegalArgumentException("Le mot de passe est obligatoire");
+        }
+        if(password.length() < 8) {
+            throw new IllegalArgumentException("Le mot de passe doit contenir au moins 8 caractères.");
         }
     }
 }

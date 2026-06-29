@@ -13,6 +13,7 @@ public class UserMapper {
                 entity.getFullName(),
                 entity.getEmail(),
                 entity.getPhone(),
+                entity.getPassword(),
                 entity.getStatus(),
                 entity.getCreatedAt()
         );
@@ -24,6 +25,7 @@ public class UserMapper {
                 user.getFullName(),
                 user.getEmail(),
                 user.getPhone(),
+                user.getPassword(),
                 user.getStatus(),
                 user.getCreatedAt()
         );

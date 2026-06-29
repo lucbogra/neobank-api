@@ -1,9 +1,10 @@
-package com.neobank.infrastructure.web;
+package com.neobank.infrastructure.web.account;
 
 import com.neobank.application.account.commands.createAccount.CreateAccountCommand;
 import com.neobank.application.account.commands.createAccount.CreateAccountHandler;
-import com.neobank.application.account.queries.dto.AccountResponse;
+import com.neobank.infrastructure.web.account.dto.AccountResponse;
 import com.neobank.domain.account.Account;
+import com.neobank.infrastructure.web.account.dto.CreateAccountRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,8 +23,14 @@ public class AccountController {
     }
 
     @PostMapping
-    public ResponseEntity<AccountResponse> createAccount(@RequestBody CreateAccountCommand command) {
-        Account account = createAccountHandler.handle(command);
+    public ResponseEntity<AccountResponse> createAccount(@RequestBody CreateAccountRequest request) {
+        Account account = createAccountHandler.handle(
+                new CreateAccountCommand(
+                        request.userId(),
+                        request.currency()
+                )
+        );
+
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(toResponse(account));

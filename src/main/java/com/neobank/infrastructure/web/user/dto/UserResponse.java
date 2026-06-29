@@ -1,4 +1,4 @@
-package com.neobank.application.identity.queries.dto;
+package com.neobank.infrastructure.web.user.dto;
 
 import java.util.UUID;
 

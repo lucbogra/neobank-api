@@ -1,10 +1,11 @@
-package com.neobank.infrastructure.web;
+package com.neobank.infrastructure.web.user;
 
 import com.neobank.application.identity.commands.createUser.CreateUserCommand;
 import com.neobank.application.identity.commands.createUser.CreateUserHandler;
 import com.neobank.application.identity.queries.GetAllUsersHandler;
-import com.neobank.application.identity.queries.dto.UserResponse;
+import com.neobank.infrastructure.web.user.dto.UserResponse;
 import com.neobank.domain.identity.User;
+import com.neobank.infrastructure.web.user.dto.CreateUserRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,8 +25,13 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<UserResponse> createUser(@RequestBody CreateUserCommand command) {
-        User user = createUserHandler.handle(command);
+    public ResponseEntity<UserResponse> createUser(@RequestBody CreateUserRequest request) {
+        User user = createUserHandler.handle( new CreateUserCommand(
+                request.fullName(),
+                request.email(),
+                request.phone(),
+                request.password()
+        ));
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)

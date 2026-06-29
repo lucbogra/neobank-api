@@ -23,6 +23,9 @@ public class UserEntity {
     @Column(nullable = false)
     private String phone;
 
+    @Column(nullable = false)
+    private String password;
+
     // Setters (nécessaires pour JPA)
     @Setter
     @Enumerated(EnumType.STRING)
@@ -35,13 +38,14 @@ public class UserEntity {
     // Constructeur par défaut (obligatoire pour JPA)
     protected UserEntity() {}
 
-    public UserEntity(UUID id, String fullName, String email, String phone, UserStatus status, LocalDateTime createdAt) {
-        this.id = id;
-        this.fullName = fullName;
-        this.email = email;
-        this.phone = phone;
-        this.status = status;
-        this.createdAt = createdAt;
+    public UserEntity(UUID id, String fullName, String email, String phone, String password, UserStatus status, LocalDateTime createdAt) {
+        this.id         = id;
+        this.fullName   = fullName;
+        this.email      = email;
+        this.phone      = phone;
+        this.password   = password;
+        this.status     = status;
+        this.createdAt  = createdAt;
     }
 
     // Getters (nécessaires pour JPA)
@@ -49,6 +53,7 @@ public class UserEntity {
     public String getFullName() { return fullName; }
     public String getEmail() { return email; }
     public String getPhone() { return phone; }
+    public String getPassword() { return password; }
     public UserStatus getStatus() { return status; }
     public LocalDateTime getCreatedAt() { return createdAt; }
 

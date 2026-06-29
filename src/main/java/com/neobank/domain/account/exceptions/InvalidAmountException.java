@@ -1,4 +1,4 @@
-package com.neobank.domain.account;
+package com.neobank.domain.account.exceptions;
 
 public class InvalidAmountException extends RuntimeException {
     public InvalidAmountException() {
